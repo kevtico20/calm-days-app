@@ -1,50 +1,75 @@
-# Welcome to your Expo app 👋
+# Calm Days — Días en Calma
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Una aplicación móvil de bienestar emocional diseñada para ayudarte a pausar antes de reaccionar. La premisa es simple: no se trata de ser perfecto, se trata de construir el hábito de detenerse un momento antes de actuar desde el enojo.
 
-## Get started
+---
 
-1. Install dependencies
+## ¿Qué hace la app?
 
-   ```bash
-   npm install
-   ```
+Calm Days te permite registrar cómo manejaste tus emociones cada día, visualizar tu progreso y acceder a herramientas de apoyo cuando más las necesitas.
 
-2. Start the app
+### Funciones principales
 
-   ```bash
-   npx expo start
-   ```
+- **Racha de días en calma** — lleva la cuenta de cuántos días consecutivos lograste pausar antes de reaccionar.
+- **Check-ins diarios** — registra tu estado emocional del día con tres opciones: *Hoy pausé*, *Me costó* o *Me alteré*.
+- **Notas de reflexión** — escribe qué pasó y qué desencadenó la situación (discusión, celos, estrés, cansancio, inseguridad u otro).
+- **Botón de emergencia** — guía paso a paso para calmarte cuando estás en el pico de la emoción.
+- **Gráfico de progreso** — visualización de los últimos 7 días con código de colores.
+- **Mensajes de apoyo** — mensajes contextuales que cambian según la hora del día.
+- **Notificaciones** — recordatorios diarios a las 8:00 AM y a las 9:30 PM para hacer tu check-in.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Stack tecnológico
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Capa | Tecnología |
+|---|---|
+| Framework | Expo ~54 + React Native 0.81 |
+| Lenguaje | TypeScript (strict) |
+| Navegación | Expo Router (file-based) |
+| Estilos | NativeWind (Tailwind CSS para RN) |
+| Almacenamiento | AsyncStorage (local, sin servidor) |
+| Animaciones | React Native Reanimated |
+| Notificaciones | Expo Notifications |
+| Gráficos | react-native-chart-kit |
+| Plataformas | Android · iOS · Web |
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## Estructura del proyecto
 
-```bash
-npm run reset-project
+```
+src/modules/
+├── home/           # Pantalla principal y contador de racha
+├── checkins/       # Sistema de check-in diario e historial
+├── messages/       # Mensajes motivacionales contextuales
+├── emergency/      # Botón y guía de desescalada
+├── notifications/  # Recordatorios programados
+└── shared/         # Utilidades compartidas (storage)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## Instalación y uso
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+# Instalar dependencias
+npm install
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Iniciar en modo desarrollo
+npx expo start
 
-## Join the community
+# Android
+npx expo run:android
 
-Join our community of developers creating universal apps.
+# iOS
+npx expo run:ios
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Requiere Node.js 18+ y Expo CLI instalado globalmente.
+
+---
+
+## Filosofía
+
+La app no pide perfección. Cada día es una oportunidad de elegir la pausa sobre la reacción. Si un día fue difícil, la racha se reinicia — y eso también es parte del proceso.
